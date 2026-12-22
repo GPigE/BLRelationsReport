@@ -16,7 +16,7 @@
                       HorizontalAlignment="Center" SuggestedHeight="37" DoNotPassEventsToChildren="true" Brush="Encyclopedia.ListButton">
                       <Children>
                         <TextWidget Text="@NameRelation" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
-                          Brush.FontSize="24" />
+                          Brush="EncyclopediaList.Filter.Name.Text" Brush.FontSize="28" Brush.TextHorizontalAlignment="Center" />
                       </Children>
                     </ButtonWidget>
                   </ItemTemplate>
