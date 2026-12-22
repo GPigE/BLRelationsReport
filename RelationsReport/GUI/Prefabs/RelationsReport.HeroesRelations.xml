@@ -12,9 +12,8 @@
                 <ListPanel DataSource="{HeroesMet}" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren"
                   StackLayout.LayoutMethod="VerticalTopToBottom" HorizontalAlignment="Center">
                   <ItemTemplate>
-                    <ButtonWidget Command.Click="SelectThisHero" HeightSizePolicy="Fixed" SuggestedHeight="40"
-                      WidthSizePolicy="StretchToParent"
-                      DoNotPassEventsToChildren="true" Brush="ButtonBrush2">
+                    <ButtonWidget Command.Click="SelectThisHero" HeightSizePolicy="Fixed" WidthSizePolicy="Fixed" SuggestedWidth="1003"
+                      HorizontalAlignment="Center" SuggestedHeight="37" DoNotPassEventsToChildren="true" Brush="Encyclopedia.ListButton">
                       <Children>
                         <TextWidget Text="@NameRelation" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
                           Brush.FontSize="24" />

@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Helpers;
 using JetBrains.Annotations;
 using TaleWorlds.CampaignSystem;
@@ -45,7 +46,7 @@ namespace RelationsReport
     public void GetHeroesStuffs()
     {
       HeroesMet.Clear();
-      foreach (var hero in Hero.AllAliveHeroes)
+      foreach (var hero in Hero.AllAliveHeroes.OrderByDescending(hero => hero.GetRelationWithPlayer()))
         if (hero.HasMet)
           HeroesMet.Add(new HeroCharacterViewModel(hero, ChangeSelectedHero));
     }

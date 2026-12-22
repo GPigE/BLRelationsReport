@@ -1,6 +1,6 @@
 <Prefab>
   <Window>
-    <Widget DataSource="{CurrentSelectedHero}" HeightSizePolicy="StretchToParent" WidthSizePolicy="Fixed" SuggestedWidth="370"
+    <Widget DataSource="{CurrentSelectedHero}" HeightSizePolicy="StretchToParent" WidthSizePolicy="Fixed" SuggestedWidth="420"
       Sprite="General\CharacterCreation\character_creation_background_gradient">
       <Children>
         <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginLeft="5"
@@ -13,10 +13,10 @@
               CharStringId="@CharStringId" StanceIndex="@StanceIndex" BannerCodeText="@BannerCodeText" MountCreationKey="@MountCreationKey"
               IsEnabled="false" IsDead="@IsDead" ArmorColor1="@ArmorColor1" ArmorColor2="@ArmorColor2" IdleAction="@IdleAction"
               IdleFaceAnim="@IdleFaceAnim" Race="@Race" IsHidden="@IsHidden" />
-            <ParallaxItemBrushWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="582" SuggestedHeight="380"
+            <ParallaxItemBrushWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="632" SuggestedHeight="380"
               Brush="Encyclopedia.Character.Smoke" OneDirectionDuration="5" OneDirectionDistance="100" InitialDirection="Right"
               IsEaseInOutEnabled="true" VerticalAlignment="Bottom" HorizontalAlignment="Center" PositionYOffset="1" />
-            <ParallaxItemBrushWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="582" SuggestedHeight="380"
+            <ParallaxItemBrushWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="632" SuggestedHeight="380"
               Brush="Encyclopedia.Character.Smoke2" OneDirectionDuration="5" OneDirectionDistance="100" InitialDirection="Left"
               IsEaseInOutEnabled="true" VerticalAlignment="Bottom" HorizontalAlignment="Center" PositionYOffset="1" />
           </Children>
