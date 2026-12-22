@@ -10,6 +10,18 @@
         <Standard.Background />
         <TextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" HorizontalAlignment="Center" VerticalAlignment="Top"
           MarginTop="20" Brush="Quest.CenterPanel.Title.Text" Brush.FontSize="45" Text="Relations Report" />
+
+        <ListPanel DataSource="{Cells\0}" StackLayout.LayoutMethod="VerticalTopToBottom" WidthSizePolicy="CoverChildren"
+          HeightSizePolicy="CoverChildren">
+          <Children>
+            <TextWidget Text="War" IsVisible="@War" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" />
+            <TextWidget Text="Peace" IsVisible="@Peace" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" />
+            <TextWidget Text="Alliance" IsVisible="@Ally" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" />
+            <TextWidget Text="Trade" IsVisible="@Trade" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" />
+            <TextWidget IntText="@Tribute" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" />
+          </Children>
+        </ListPanel>
+
         <Standard.DialogCloseButtons HorizontalAlignment="Center" VerticalAlignment="Bottom" Parameter.DoneButtonAction="ExecuteClose"
           Parameter.DoneButtonText="Done" Parameter.ShowCancel="false" VisualDefinition="BottomMenu" PositionYOffset="100" />
       </Children>
