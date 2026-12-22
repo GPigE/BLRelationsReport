@@ -9,6 +9,27 @@ namespace RelationsReport
   {
     private readonly Action onClose;
     public MBBindingList<RowViewModel> Rows { get; } = new MBBindingList<RowViewModel>();
+    private bool showingFactionRelations;
+    public bool ShowingFactionRelations => showingFactionRelations;
+    private bool showingHeroesRelations;
+    public bool ShowingHeroesRelations => showingHeroesRelations;
+    public void ShowFactionRelationsScreen()
+    {
+      showingFactionRelations = true;
+      showingHeroesRelations = false;
+      RefreshScreenValues();
+    }
+    public void ShowHeroesRelationsScreen()
+    {
+      showingFactionRelations = false;
+      showingHeroesRelations = true;
+      RefreshScreenValues();
+    }
+    private void RefreshScreenValues()
+    {
+      OnPropertyChanged("ShowingFactionRelations");
+      OnPropertyChanged("ShowingHeroesRelations");
+    }
     public RelationsReportViewModel(Action onclose)
     {
       onClose = onclose;

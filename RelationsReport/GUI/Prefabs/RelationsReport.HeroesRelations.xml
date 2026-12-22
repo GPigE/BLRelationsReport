@@ -1,0 +1,12 @@
+<Prefab>
+  <Window>
+    <BrushWidget Brush="Frame1Brush" MarginBottom="103" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
+      MarginTop="150" MarginRight="80" MarginLeft="80">
+      <Children>
+        <ListPanel StackLayout.LayoutMethod="VerticalTopToBottom" WidthSizePolicy="CoverChildren" HeightSizePolicy="StretchToParent"
+          MarginTop="17">
+        </ListPanel>
+      </Children>
+    </BrushWidget>
+  </Window>
+</Prefab>

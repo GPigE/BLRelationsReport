@@ -1,6 +1,6 @@
 <Prefab>
   <Window>
-    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="155" SuggestedHeight="93">
+    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="155" SuggestedHeight="90">
       <Children>
         <Widget Sprite="BlankWhiteSquare_9" Color="#312B22CC" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
           IsHidden="@IsEmpty" MarginRight="2" MarginBottom="2">

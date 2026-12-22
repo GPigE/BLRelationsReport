@@ -12,58 +12,31 @@
         <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedHeight="150" SuggestedWidth="576" PositionYOffset="-17"
           HorizontalAlignment="Center" Sprite="StdAssets\tabbar_popup">
           <Children>
-            <TextWidget Text="Faction Report" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
+            <TextWidget Text="Relations Report" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
               Brush="Quest.CenterPanel.Title.Text" Brush.FontSize="45" HorizontalAlignment="Center" VerticalAlignment="Center"
               PositionYOffset="-22" />
           </Children>
         </Widget>
-        <BrushWidget Brush="Frame1Brush" MarginBottom="103" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
-          MarginTop="130" MarginRight="80" MarginLeft="80">
+        <ListPanel WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" HorizontalAlignment="Center" MarginTop="92">
           <Children>
-            <ListPanel StackLayout.LayoutMethod="VerticalTopToBottom" WidthSizePolicy="CoverChildren" HeightSizePolicy="StretchToParent"
-              MarginTop="17">
+            <ButtonWidget Command.Click="ShowFactionRelationsScreen" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedHeight="40"
+              SuggestedWidth="227" DoNotPassEventsToChildren="true" MarginRight="20" Brush="ButtonBrush2">
               <Children>
-                <ListPanel DataSource="{Rows}" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" MarginLeft="195"
-                  MarginRight="15" HorizontalAlignment="Center">
-                  <ItemTemplate>
-                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="155" HorizontalAlignment="Center"
-                      VerticalAlignment="Center">
-                      <Children>
-                        <TextWidget Text="@KingdomName" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
-                          Brush.FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                      </Children>
-                    </Widget>
-                  </ItemTemplate>
-                </ListPanel>
-                <Standard.ScrollablePanel>
-                  <Children>
-                    <ListPanel DataSource="{Rows}" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
-                      StackLayout.LayoutMethod="VerticalTopToBottom" HorizontalAlignment="Center">
-                      <ItemTemplate>
-                        <ListPanel WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren">
-                          <Children>
-                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="155" SuggestedHeight="93"
-                              HorizontalAlignment="Center" VerticalAlignment="Center">
-                              <Children>
-                                <TextWidget Text="@KingdomName" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
-                                  Brush.FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                              </Children>
-                            </Widget>
-                            <ListPanel DataSource="{Cells}" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren">
-                              <ItemTemplate>
-                                <RelationsReport.GridMatchBlock />
-                              </ItemTemplate>
-                            </ListPanel>
-                          </Children>
-                        </ListPanel>
-                      </ItemTemplate>
-                    </ListPanel>
-                  </Children>
-                </Standard.ScrollablePanel>
+                <TextWidget Text="Factions" Brush="Quest.CenterPanel.Title.Text" Brush.FontSize="28" HorizontalAlignment="Center"
+                  VerticalAlignment="Center" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" />
               </Children>
-            </ListPanel>
+            </ButtonWidget>
+            <ButtonWidget Command.Click="ShowHeroesRelationsScreen" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedHeight="40"
+              SuggestedWidth="227" DoNotPassEventsToChildren="true" Brush="ButtonBrush2">
+              <Children>
+                <TextWidget Text="Heroes" Brush="Quest.CenterPanel.Title.Text" Brush.FontSize="28" HorizontalAlignment="Center"
+                  VerticalAlignment="Center" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" />
+              </Children>
+            </ButtonWidget>
           </Children>
-        </BrushWidget>
+        </ListPanel>
+        <RelationsReport.FactionRelations IsVisible="@ShowingFactionRelations" />
+        <RelationsReport.HeroesRelations IsVisible="@ShowingHeroesRelations" />
         <Standard.DialogCloseButtons HorizontalAlignment="Center" VerticalAlignment="Bottom" Parameter.DoneButtonAction="ExecuteClose"
           Parameter.DoneButtonText="Done" Parameter.ShowCancel="false" VisualDefinition="BottomMenu" PositionYOffset="100" />
       </Children>

@@ -1,0 +1,51 @@
+<Prefab>
+  <Window>
+    <BrushWidget Brush="Frame1Brush" MarginBottom="103" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
+      MarginTop="150" MarginRight="80" MarginLeft="80">
+      <Children>
+        <ListPanel StackLayout.LayoutMethod="VerticalTopToBottom" WidthSizePolicy="CoverChildren" HeightSizePolicy="StretchToParent"
+          MarginTop="17">
+          <Children>
+            <ListPanel DataSource="{Rows}" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" MarginLeft="195"
+              MarginRight="15" HorizontalAlignment="Center">
+              <ItemTemplate>
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="155" HorizontalAlignment="Center"
+                  VerticalAlignment="Center">
+                  <Children>
+                    <TextWidget Text="@KingdomName" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
+                      Brush.FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                  </Children>
+                </Widget>
+              </ItemTemplate>
+            </ListPanel>
+            <Standard.ScrollablePanel>
+              <Children>
+                <ListPanel DataSource="{Rows}" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
+                  StackLayout.LayoutMethod="VerticalTopToBottom" HorizontalAlignment="Center">
+                  <ItemTemplate>
+                    <ListPanel WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren">
+                      <Children>
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="155" SuggestedHeight="90"
+                          HorizontalAlignment="Center" VerticalAlignment="Center">
+                          <Children>
+                            <TextWidget Text="@KingdomName" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
+                              Brush.FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                          </Children>
+                        </Widget>
+                        <ListPanel DataSource="{Cells}" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren">
+                          <ItemTemplate>
+                            <RelationsReport.GridMatchBlock />
+                          </ItemTemplate>
+                        </ListPanel>
+                      </Children>
+                    </ListPanel>
+                  </ItemTemplate>
+                </ListPanel>
+              </Children>
+            </Standard.ScrollablePanel>
+          </Children>
+        </ListPanel>
+      </Children>
+    </BrushWidget>
+  </Window>
+</Prefab>

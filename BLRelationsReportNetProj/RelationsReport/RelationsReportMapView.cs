@@ -41,6 +41,7 @@ namespace RelationsReport
       relationsReportViewModel.GetKingdomsStuffs();
       gauntletLayer = new GauntletLayer("relationsReportGauntletLayer", 150);
       gauntletLayer.LoadMovie("RelationsReportScreen", relationsReportViewModel);
+      relationsReportViewModel.ShowFactionRelationsScreen();
       gauntletLayer.InputRestrictions.SetInputRestrictions(true, TaleWorlds.Library.InputUsageMask.Mouse);
       MapScreen.AddLayer(gauntletLayer);
       MapScreen.SetIsInCampaignOptions(true);
