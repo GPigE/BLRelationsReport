@@ -6,4 +6,7 @@
   <string
     id="str_hotkey_name.relationsReportKeybindCategory_relationsReportModOpenMenu"
     text="Open Relations Report Menu" />
+  <string
+    id="str_hotkey_description.relationsReportKeybindCategory_relationsReportModOpenMenu"
+    text="Open the relations report menu." />
 </strings>
