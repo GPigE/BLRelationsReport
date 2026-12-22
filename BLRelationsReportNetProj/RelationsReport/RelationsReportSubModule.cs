@@ -59,7 +59,7 @@ namespace RelationsReport
     {
       MapScreen.SetIsInCampaignOptions(true);
       relationsreportviewmodel = new RelationsReportViewModel(CloseScreen);
-      relationsreportviewmodel.GetNorthEmpireShit();
+      relationsreportviewmodel.GetKingdomsStuffs();
       GauntletLayer layer = new GauntletLayer("RelationsReport", 150, false);
       layer.LoadMovie("RelationsReportScreen", relationsreportviewmodel);
       layer.InputRestrictions.SetInputRestrictions(true, InputUsageMask.Mouse);
@@ -79,7 +79,7 @@ namespace RelationsReport
   internal class RelationsReportViewModel : ViewModel
   {
     private readonly Action onClose;
-    public MBBindingList<CellViewModel> Cells { get; } = new MBBindingList<CellViewModel>();
+    public MBBindingList<RowViewModel> Rows { get; } = new MBBindingList<RowViewModel>();
     public RelationsReportViewModel(Action onclose)
     {
       onClose = onclose;
@@ -88,29 +88,47 @@ namespace RelationsReport
     {
       onClose();
     }
-    public void GetNorthEmpireShit()
+    public void GetKingdomsStuffs()
     {
-      // Kingdom.All can foreach this so do it for when for reals later
-
-      Kingdom north = Campaign.Current.CampaignObjectManager.Find<Kingdom>("empire");
-      Kingdom south = Campaign.Current.CampaignObjectManager.Find<Kingdom>("empire_s");
-
-      Cells.Add(new CellViewModel(north.IsAtWarWith(south),
-       north.GetStanceWith(south).GetDailyTributeToPay(north),
-        north.IsAllyWith(south),
-        Campaign.Current.GetCampaignBehavior<ITradeAgreementsCampaignBehavior>().HasTradeAgreement(north, south, out _)
-        ));
+      foreach (var kingdom in Kingdom.All)
+      {
+        MBBindingList<CellViewModel> cells = new MBBindingList<CellViewModel>();
+        foreach (var kingdomOther in Kingdom.All)
+        {
+          if (kingdom == kingdomOther)
+            continue;
+          cells.Add(new CellViewModel(kingdomOther.Name.ToString(),
+            kingdom.IsAtWarWith(kingdomOther),
+           kingdom.GetStanceWith(kingdomOther).GetDailyTributeToPay(kingdom),
+            kingdom.IsAllyWith(kingdomOther),
+            Campaign.Current.GetCampaignBehavior<ITradeAgreementsCampaignBehavior>().HasTradeAgreement(kingdom, kingdomOther, out _)
+            ));
+        }
+        Rows.Add(new RowViewModel(kingdom.ToString(), cells));
+      }
+    }
+  }
+  internal class RowViewModel : ViewModel
+  {
+    public string KingdomName { get; }
+    public MBBindingList<CellViewModel> Cells { get; }
+    public RowViewModel(string kingdomName, MBBindingList<CellViewModel> cells)
+    {
+      KingdomName = kingdomName;
+      Cells = cells;
     }
   }
   internal class CellViewModel : ViewModel
   {
+    public string KingdomName { get; }
     public bool Peace { get; }
     public bool War { get; }
     public bool Ally { get; }
     public bool Trade { get; }
     public string TributeText { get; }
-    public CellViewModel(bool war, int tribute, bool ally, bool trade)
+    public CellViewModel(string kingdomName, bool war, int tribute, bool ally, bool trade)
     {
+      KingdomName = kingdomName;
       War = war;
       Ally = ally;
       Trade = trade;

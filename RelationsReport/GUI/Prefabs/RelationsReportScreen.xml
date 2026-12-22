@@ -10,18 +10,52 @@
         <Standard.Background />
         <TextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" HorizontalAlignment="Center" VerticalAlignment="Top"
           MarginTop="20" Brush="Quest.CenterPanel.Title.Text" Brush.FontSize="45" Text="Relations Report" />
-
-        <ListPanel DataSource="{Cells\0}" StackLayout.LayoutMethod="VerticalTopToBottom" WidthSizePolicy="CoverChildren"
-          HeightSizePolicy="CoverChildren">
+        <BrushWidget Brush="Frame1Brush" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginLeft="90"
+          MarginRight="90" MarginTop="100" MarginBottom="100">
           <Children>
-            <TextWidget Text="War" IsVisible="@War" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" />
-            <TextWidget Text="Peace" IsVisible="@Peace" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" />
-            <TextWidget Text="Alliance" IsVisible="@Ally" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" />
-            <TextWidget Text="Trade" IsVisible="@Trade" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" />
-            <TextWidget IntText="@Tribute" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" />
+            <Standard.ScrollablePanel>
+              <Children>
+                <ListPanel DataSource="{Rows}" StackLayout.LayoutMethod="VerticalTopToBottom" WidthSizePolicy="CoverChildren"
+                  HeightSizePolicy="CoverChildren">
+                  <ItemTemplate>
+                    <ListPanel WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren">
+                      <Children>
+                        <TextWidget Text="@KingdomName" Brush.FontSize="22" WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren"
+                          SuggestedWidth="165" VerticalAlignment="Center" />
+                        <ListPanel DataSource="{Cells}" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren">
+                          <ItemTemplate>
+                            <BrushWidget Brush="Frame1Brush" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="155"
+                              SuggestedHeight="110" MarginLeft="30" MarginRight="30" MarginTop="30" MarginBottom="30">
+                              <Children>
+                                <ListPanel StackLayout.LayoutMethod="VerticalTopToBottom" WidthSizePolicy="CoverChildren"
+                                  HeightSizePolicy="CoverChildren">
+                                  <Children>
+                                    <TextWidget Text="@KingdomName" Brush.FontSize="20" WidthSizePolicy="CoverChildren"
+                                      HeightSizePolicy="CoverChildren" />
+                                    <TextWidget Text="War" IsVisible="@War" Brush.FontSize="20" WidthSizePolicy="CoverChildren"
+                                      HeightSizePolicy="CoverChildren" />
+                                    <TextWidget Text="Peace" IsVisible="@Peace" Brush.FontSize="20" WidthSizePolicy="CoverChildren"
+                                      HeightSizePolicy="CoverChildren" />
+                                    <TextWidget Text="Alliance" IsVisible="@Ally" Brush.FontSize="20" WidthSizePolicy="CoverChildren"
+                                      HeightSizePolicy="CoverChildren" />
+                                    <TextWidget Text="Trade" IsVisible="@Trade" Brush.FontSize="20" WidthSizePolicy="CoverChildren"
+                                      HeightSizePolicy="CoverChildren" />
+                                    <TextWidget Text="@TributeText" AutoHideIfEmpty="true" Brush.FontSize="20"
+                                      WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" />
+                                  </Children>
+                                </ListPanel>
+                              </Children>
+                            </BrushWidget>
+                          </ItemTemplate>
+                        </ListPanel>
+                      </Children>
+                    </ListPanel>
+                  </ItemTemplate>
+                </ListPanel>
+              </Children>
+            </Standard.ScrollablePanel>
           </Children>
-        </ListPanel>
-
+        </BrushWidget>
         <Standard.DialogCloseButtons HorizontalAlignment="Center" VerticalAlignment="Bottom" Parameter.DoneButtonAction="ExecuteClose"
           Parameter.DoneButtonText="Done" Parameter.ShowCancel="false" VisualDefinition="BottomMenu" PositionYOffset="100" />
       </Children>
