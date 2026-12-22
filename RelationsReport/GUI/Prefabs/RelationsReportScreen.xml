@@ -4,56 +4,58 @@
       <VisualState PositionYOffset="0" State="Default" />
     </VisualDefinition>
   </VisualDefinitions>
+
   <Window>
     <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent">
       <Children>
         <Standard.Background />
-        <TextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" HorizontalAlignment="Center" VerticalAlignment="Top"
-          MarginTop="20" Brush="Quest.CenterPanel.Title.Text" Brush.FontSize="45" Text="Relations Report" />
-        <BrushWidget Brush="Frame1Brush" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginLeft="90"
-          MarginRight="90" MarginTop="100" MarginBottom="100">
+        <TextWidget Text="Faction Report" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
+          Brush="Quest.CenterPanel.Title.Text" Brush.FontSize="45" HorizontalAlignment="Center" />
+        <BrushWidget Brush="Frame1Brush" MarginBottom="112" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
+          MarginTop="88" MarginRight="80" MarginLeft="80">
           <Children>
-            <Standard.ScrollablePanel>
+            <ListPanel StackLayout.LayoutMethod="VerticalTopToBottom" WidthSizePolicy="CoverChildren" HeightSizePolicy="StretchToParent"
+              MarginTop="17">
               <Children>
-                <ListPanel DataSource="{Rows}" StackLayout.LayoutMethod="VerticalTopToBottom" WidthSizePolicy="CoverChildren"
-                  HeightSizePolicy="CoverChildren">
+                <ListPanel DataSource="{Rows}" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" MarginLeft="195"
+                  MarginRight="15" HorizontalAlignment="Center">
                   <ItemTemplate>
-                    <ListPanel WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren">
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="155" HorizontalAlignment="Center"
+                      VerticalAlignment="Center">
                       <Children>
-                        <TextWidget Text="@KingdomName" Brush.FontSize="22" WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren"
-                          SuggestedWidth="165" VerticalAlignment="Center" />
-                        <ListPanel DataSource="{Cells}" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren">
-                          <ItemTemplate>
-                            <BrushWidget Brush="Frame1Brush" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="155"
-                              SuggestedHeight="110" MarginLeft="30" MarginRight="30" MarginTop="30" MarginBottom="30">
-                              <Children>
-                                <ListPanel StackLayout.LayoutMethod="VerticalTopToBottom" WidthSizePolicy="CoverChildren"
-                                  HeightSizePolicy="CoverChildren">
-                                  <Children>
-                                    <TextWidget Text="@KingdomName" Brush.FontSize="20" WidthSizePolicy="CoverChildren"
-                                      HeightSizePolicy="CoverChildren" />
-                                    <TextWidget Text="War" IsVisible="@War" Brush.FontSize="20" WidthSizePolicy="CoverChildren"
-                                      HeightSizePolicy="CoverChildren" />
-                                    <TextWidget Text="Peace" IsVisible="@Peace" Brush.FontSize="20" WidthSizePolicy="CoverChildren"
-                                      HeightSizePolicy="CoverChildren" />
-                                    <TextWidget Text="Alliance" IsVisible="@Ally" Brush.FontSize="20" WidthSizePolicy="CoverChildren"
-                                      HeightSizePolicy="CoverChildren" />
-                                    <TextWidget Text="Trade" IsVisible="@Trade" Brush.FontSize="20" WidthSizePolicy="CoverChildren"
-                                      HeightSizePolicy="CoverChildren" />
-                                    <TextWidget Text="@TributeText" AutoHideIfEmpty="true" Brush.FontSize="20"
-                                      WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" />
-                                  </Children>
-                                </ListPanel>
-                              </Children>
-                            </BrushWidget>
-                          </ItemTemplate>
-                        </ListPanel>
+                        <TextWidget Text="@KingdomName" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
+                          Brush.FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center" />
                       </Children>
-                    </ListPanel>
+                    </Widget>
                   </ItemTemplate>
                 </ListPanel>
+                <Standard.ScrollablePanel>
+                  <Children>
+                    <ListPanel DataSource="{Rows}" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
+                      StackLayout.LayoutMethod="VerticalTopToBottom" HorizontalAlignment="Center">
+                      <ItemTemplate>
+                        <ListPanel WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren">
+                          <Children>
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="155" SuggestedHeight="100"
+                              HorizontalAlignment="Center" VerticalAlignment="Center">
+                              <Children>
+                                <TextWidget Text="@KingdomName" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
+                                  Brush.FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                              </Children>
+                            </Widget>
+                            <ListPanel DataSource="{Cells}" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren">
+                              <ItemTemplate>
+                                <RelationsReport.GridMatchBlock />
+                              </ItemTemplate>
+                            </ListPanel>
+                          </Children>
+                        </ListPanel>
+                      </ItemTemplate>
+                    </ListPanel>
+                  </Children>
+                </Standard.ScrollablePanel>
               </Children>
-            </Standard.ScrollablePanel>
+            </ListPanel>
           </Children>
         </BrushWidget>
         <Standard.DialogCloseButtons HorizontalAlignment="Center" VerticalAlignment="Bottom" Parameter.DoneButtonAction="ExecuteClose"

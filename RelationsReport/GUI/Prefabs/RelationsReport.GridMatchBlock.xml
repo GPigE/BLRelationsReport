@@ -1,0 +1,37 @@
+<Prefab>
+  <Window>
+    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="155" SuggestedHeight="100">
+      <Children>
+        <Widget Sprite="BlankWhiteSquare_9" Color="#312B22CC" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
+          IsHidden="@IsEmpty" MarginRight="2" MarginBottom="2">
+          <Children>
+            <Widget Sprite="WhiteFrame_9" Color="#C6AC8DAA" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent">
+              <Children>
+                <ListPanel StackLayout.LayoutMethod="VerticalTopToBottom" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
+                  HorizontalAlignment="Center" VerticalAlignment="Center">
+                  <Children>
+                    <TextWidget Text="War" IsVisible="@War" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
+                      HorizontalAlignment="Center"
+                      Brush.FontSize="20" />
+                    <TextWidget Text="Peace" IsVisible="@Peace" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
+                      HorizontalAlignment="Center"
+                      Brush.FontSize="20" />
+                    <TextWidget Text="Alliance" IsVisible="@Ally" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
+                      HorizontalAlignment="Center"
+                      Brush.FontSize="20" />
+                    <TextWidget Text="Trade" IsVisible="@Trade" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
+                      HorizontalAlignment="Center"
+                      Brush.FontSize="20" />
+                    <TextWidget Text="@TributeText" AutoHideIfEmpty="true" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
+                      HorizontalAlignment="Center"
+                      Brush.FontSize="20" />
+                  </Children>
+                </ListPanel>
+              </Children>
+            </Widget>
+          </Children>
+        </Widget>
+      </Children>
+    </Widget>
+  </Window>
+</Prefab>
