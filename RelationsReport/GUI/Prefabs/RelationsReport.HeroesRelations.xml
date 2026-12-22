@@ -3,8 +3,28 @@
     <BrushWidget Brush="Frame1Brush" MarginBottom="103" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
       MarginTop="150" MarginRight="80" MarginLeft="80">
       <Children>
-        <ListPanel StackLayout.LayoutMethod="VerticalTopToBottom" WidthSizePolicy="CoverChildren" HeightSizePolicy="StretchToParent"
-          MarginTop="17">
+        <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
+          HorizontalAlignment="Center">
+          <Children>
+            <RelationsReport.CharaPortrait />
+            <Standard.ScrollablePanel>
+              <Children>
+                <ListPanel DataSource="{HeroesMet}" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren"
+                  StackLayout.LayoutMethod="VerticalTopToBottom" HorizontalAlignment="Center">
+                  <ItemTemplate>
+                    <ButtonWidget Command.Click="SelectThisHero" HeightSizePolicy="Fixed" SuggestedHeight="40"
+                      WidthSizePolicy="StretchToParent"
+                      DoNotPassEventsToChildren="true" Brush="ButtonBrush2">
+                      <Children>
+                        <TextWidget Text="@NameRelation" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
+                          Brush.FontSize="24" />
+                      </Children>
+                    </ButtonWidget>
+                  </ItemTemplate>
+                </ListPanel>
+              </Children>
+            </Standard.ScrollablePanel>
+          </Children>
         </ListPanel>
       </Children>
     </BrushWidget>

@@ -1,4 +1,6 @@
 using System;
+using Helpers;
+using JetBrains.Annotations;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.CampaignBehaviors;
 using TaleWorlds.Library;
@@ -9,20 +11,26 @@ namespace RelationsReport
   {
     private readonly Action onClose;
     public MBBindingList<RowViewModel> Rows { get; } = new MBBindingList<RowViewModel>();
+    public MBBindingList<HeroCharacterViewModel> HeroesMet { get; } = new MBBindingList<HeroCharacterViewModel>();
+    private HeroCharacterViewModel currentSelectedHero;
+    public HeroCharacterViewModel CurrentSelectedHero => currentSelectedHero;
     private bool showingFactionRelations;
     public bool ShowingFactionRelations => showingFactionRelations;
     private bool showingHeroesRelations;
     public bool ShowingHeroesRelations => showingHeroesRelations;
+    public bool IsHeroSelected => currentSelectedHero != null;
     public void ShowFactionRelationsScreen()
     {
       showingFactionRelations = true;
       showingHeroesRelations = false;
+      GetKingdomsStuffs();
       RefreshScreenValues();
     }
     public void ShowHeroesRelationsScreen()
     {
       showingFactionRelations = false;
       showingHeroesRelations = true;
+      GetHeroesStuffs();
       RefreshScreenValues();
     }
     private void RefreshScreenValues()
@@ -30,16 +38,20 @@ namespace RelationsReport
       OnPropertyChanged("ShowingFactionRelations");
       OnPropertyChanged("ShowingHeroesRelations");
     }
-    public RelationsReportViewModel(Action onclose)
-    {
-      onClose = onclose;
-    }
     public void ExecuteClose()
     {
       onClose();
     }
+    public void GetHeroesStuffs()
+    {
+      HeroesMet.Clear();
+      foreach (var hero in Hero.AllAliveHeroes)
+        if (hero.HasMet)
+          HeroesMet.Add(new HeroCharacterViewModel(hero, ChangeSelectedHero));
+    }
     public void GetKingdomsStuffs()
     {
+      Rows.Clear();
       foreach (var kingdom in Kingdom.All)
       {
         MBBindingList<CellViewModel> cells = new MBBindingList<CellViewModel>();
@@ -59,6 +71,16 @@ namespace RelationsReport
         }
         Rows.Add(new RowViewModel(kingdom.ToString(), cells));
       }
+    }
+    public void ChangeSelectedHero(HeroCharacterViewModel heroVm)
+    {
+      currentSelectedHero = heroVm;
+      OnPropertyChanged("CurrentSelectedHero");
+      OnPropertyChanged("IsHeroSelected");
+    }
+    public RelationsReportViewModel(Action onclose)
+    {
+      onClose = onclose;
     }
   }
 }

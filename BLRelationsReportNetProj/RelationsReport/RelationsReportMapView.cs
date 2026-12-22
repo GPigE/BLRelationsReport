@@ -38,7 +38,6 @@ namespace RelationsReport
     void OpenScreen()
     {
       relationsReportViewModel = new RelationsReportViewModel(CloseScreen);
-      relationsReportViewModel.GetKingdomsStuffs();
       gauntletLayer = new GauntletLayer("relationsReportGauntletLayer", 150);
       gauntletLayer.LoadMovie("RelationsReportScreen", relationsReportViewModel);
       relationsReportViewModel.ShowFactionRelationsScreen();

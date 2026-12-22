@@ -1,0 +1,63 @@
+<Prefab>
+  <Window>
+    <Widget DataSource="{CurrentSelectedHero}" HeightSizePolicy="StretchToParent" WidthSizePolicy="Fixed" SuggestedWidth="370"
+      Sprite="General\CharacterCreation\character_creation_background_gradient">
+      <Children>
+        <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginLeft="5"
+          MarginBottom="1"
+          VerticalAlignment="Center"
+          IsEnabled="false" ClipContents="true">
+          <Children>
+            <EncyclopediaCharacterTableauWidget DataSource="{HeroCharacter}" WidthSizePolicy="StretchToParent"
+              HeightSizePolicy="StretchToParent" BodyProperties="@BodyProperties" IsFemale="@IsFemale" EquipmentCode="@EquipmentCode"
+              CharStringId="@CharStringId" StanceIndex="@StanceIndex" BannerCodeText="@BannerCodeText" MountCreationKey="@MountCreationKey"
+              IsEnabled="false" IsDead="@IsDead" ArmorColor1="@ArmorColor1" ArmorColor2="@ArmorColor2" IdleAction="@IdleAction"
+              IdleFaceAnim="@IdleFaceAnim" Race="@Race" IsHidden="@IsHidden" />
+            <ParallaxItemBrushWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="582" SuggestedHeight="380"
+              Brush="Encyclopedia.Character.Smoke" OneDirectionDuration="5" OneDirectionDistance="100" InitialDirection="Right"
+              IsEaseInOutEnabled="true" VerticalAlignment="Bottom" HorizontalAlignment="Center" PositionYOffset="1" />
+            <ParallaxItemBrushWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="582" SuggestedHeight="380"
+              Brush="Encyclopedia.Character.Smoke2" OneDirectionDuration="5" OneDirectionDistance="100" InitialDirection="Left"
+              IsEaseInOutEnabled="true" VerticalAlignment="Bottom" HorizontalAlignment="Center" PositionYOffset="1" />
+          </Children>
+        </Widget>
+        <ListPanel HeightSizePolicy="CoverChildren" WidthSizePolicy="StretchToParent" StackLayout.LayoutMethod="VerticalTopToBottom"
+          MarginLeft="20" MarginRight="20">
+          <Children>
+            <TextWidget DoNotAcceptEvents="true" WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="250"
+              MaxHeight="150"
+              Brush="Encyclopedia.SubPage.Title.Text" HorizontalAlignment="Center" Brush.TextHorizontalAlignment="Center"
+              Brush.TextVerticalAlignment="Top" MarginTop="10" Text="@NameText" />
+            <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" Brush="Encyclopedia.SubPage.Info.Text"
+              Brush.FontColor="#E1BE8FFF" Brush.TextHorizontalAlignment="Center" Text="@KingdomRankText" />
+            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="34" SuggestedHeight="34" MarginTop="2"
+              HorizontalAlignment="Center" IsVisible="@IsPregnant">
+              <Children>
+                <Widget IsVisible="@IsHeroSelected" Sprite="SPGeneral\Clan\Status\icon_pregnant" WidthSizePolicy="StretchToParent"
+                  HeightSizePolicy="StretchToParent" DataSource="{..}" />
+                <HintWidget DataSource="{PregnantHint}" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
+                  Command.HoverBegin="ExecuteBeginHint" Command.HoverEnd="ExecuteEndHint" />
+              </Children>
+            </Widget>
+            <NavigationScopeTargeter ScopeID="EncyclopediaHeroTraitsScope" ScopeParent="..\Traits" ScopeMovements="Horizontal"
+              NavigateFromScopeEdges="true" UseDiscoveryAreaAsScopeEdges="true" ExtendDiscoveryAreaBottom="220" />
+            <NavigatableListPanel Id="Traits" DataSource="{Traits}" WidthSizePolicy="CoverChildren" HeightSizePolicy="Fixed"
+              SuggestedHeight="75" HorizontalAlignment="Center" MarginTop="2">
+              <ItemTemplate>
+                <EncyclopediaHeroTraitVisualWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="74" SuggestedHeight="75"
+                  MarginLeft="-7" MarginRight="-7" TraitId="@TraitId" TraitValue="@Value" ExtendCursorAreaLeft="-10"
+                  ExtendCursorAreaRight="-10"
+                  ExtendCursorAreaTop="-10" ExtendCursorAreaBottom="-10">
+                  <Children>
+                    <HintWidget DataSource="{Hint}" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
+                      Command.HoverBegin="ExecuteBeginHint" Command.HoverEnd="ExecuteEndHint" />
+                  </Children>
+                </EncyclopediaHeroTraitVisualWidget>
+              </ItemTemplate>
+            </NavigatableListPanel>
+          </Children>
+        </ListPanel>
+      </Children>
+    </Widget>
+  </Window>
+</Prefab>
