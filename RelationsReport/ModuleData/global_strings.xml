@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<strings>
+  <string
+    id="str_hotkey_category_name.relationsReportKeybindCategory"
+    text="Relations Report" />
+  <string
+    id="str_hotkey_name.relationsReportKeybindCategory_relationsReportModOpenMenu"
+    text="Open Relations Report Menu" />
+</strings>
