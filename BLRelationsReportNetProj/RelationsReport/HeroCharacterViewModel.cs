@@ -5,12 +5,14 @@ using TaleWorlds.CampaignSystem.ViewModelCollection.Encyclopedia.Items;
 using TaleWorlds.Core;
 using TaleWorlds.Core.ViewModelCollection.Information;
 using TaleWorlds.Library;
+using TaleWorlds.Localization;
 
 namespace RelationsReport
 {
   internal class HeroCharacterViewModel : ViewModel
   {
     public string NameText { get; }
+    public string NameLinkText { get; }
     public string KingdomRankText { get; }
     public string NameRelation => $"{NameText} - {RelationToPlayer}";
     public bool IsPregnant { get; }
@@ -20,6 +22,7 @@ namespace RelationsReport
     public HeroViewModel HeroCharacter { get; }
     private Action<HeroCharacterViewModel> SelectHeroMethod;
     public void SelectThisHero() => SelectHeroMethod?.Invoke(this);
+    public void GoToCharacterNameLink(string the) => Campaign.Current.EncyclopediaManager.GoToLink(the);
     public HeroCharacterViewModel(Hero hero, Action<HeroCharacterViewModel> selectHeroMethod)
     {
       SelectHeroMethod = selectHeroMethod;
@@ -41,6 +44,7 @@ namespace RelationsReport
       HeroCharacter.SetEquipment(EquipmentIndex.HorseHarness, default);
       HeroCharacter.SetEquipment(EquipmentIndex.Horse, default);
       RelationToPlayer = hero.GetRelationWithPlayer();
+      NameLinkText = hero.EncyclopediaLinkWithName.ToString();
     }
   }
 }
