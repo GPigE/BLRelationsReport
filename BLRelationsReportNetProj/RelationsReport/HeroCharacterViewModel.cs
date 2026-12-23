@@ -12,19 +12,20 @@ namespace RelationsReport
   internal class HeroCharacterViewModel : ViewModel
   {
     public string NameText { get; }
-    public string NameLinkText { get; }
     public string KingdomRankText { get; }
     public string NameRelation => $"{NameText} - {RelationToPlayer}";
     public bool IsPregnant { get; }
     public float RelationToPlayer { get; }
+    public Hero Hero { get; }
     public HintViewModel PregnantHint { get; }
     public MBBindingList<EncyclopediaTraitItemVM> Traits { get; }
     public HeroViewModel HeroCharacter { get; }
     private Action<HeroCharacterViewModel> SelectHeroMethod;
     public void SelectThisHero() => SelectHeroMethod?.Invoke(this);
-    public void GoToCharacterNameLink(string the) => Campaign.Current.EncyclopediaManager.GoToLink(the);
+    public void GoToCharacterNameLink() => Campaign.Current.EncyclopediaManager.GoToLink(Hero.EncyclopediaLink);
     public HeroCharacterViewModel(Hero hero, Action<HeroCharacterViewModel> selectHeroMethod)
     {
+      Hero = hero;
       SelectHeroMethod = selectHeroMethod;
       NameText = hero.Name.ToString();
       KingdomRankText = (hero.Clan != null && hero.Clan.Kingdom != null) ? CampaignUIHelper.GetHeroKingdomRank(hero) : null;
@@ -44,7 +45,6 @@ namespace RelationsReport
       HeroCharacter.SetEquipment(EquipmentIndex.HorseHarness, default);
       HeroCharacter.SetEquipment(EquipmentIndex.Horse, default);
       RelationToPlayer = hero.GetRelationWithPlayer();
-      NameLinkText = hero.EncyclopediaLinkWithName.ToString();
     }
   }
 }

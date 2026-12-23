@@ -24,10 +24,16 @@
         <ListPanel HeightSizePolicy="CoverChildren" WidthSizePolicy="StretchToParent" StackLayout.LayoutMethod="VerticalTopToBottom"
           MarginLeft="20" MarginRight="20">
           <Children>
-            <RichTextWidget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="250"
-              MaxHeight="150"
-              Brush="Encyclopedia.SubPage.Title.Text" HorizontalAlignment="Center" Brush.TextHorizontalAlignment="Center"
-              Brush.TextVerticalAlignment="Top" MarginTop="10" Text="@NameLinkText" Command.LinkClick="GoToCharacterNameLink" />
+            <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" SuggestedWidth="250"
+              MaxHeight="150" Brush="Encyclopedia.ListButton" Brush.FontSize="32" HorizontalAlignment="Center"
+              Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Top" MarginTop="10"
+              Command.Click="GoToCharacterNameLink" DoNotPassEventsToChildren="true" UpdateChildrenStates="true">
+              <Children>
+                <TextWidget Text="@NameText" Brush="Encyclopedia.SubPage.Title.Text" HeightSizePolicy="CoverChildren"
+                  WidthSizePolicy="StretchToParent">
+                </TextWidget>
+              </Children>
+            </ButtonWidget>
             <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" Brush="Encyclopedia.SubPage.Info.Text"
               Brush.FontColor="#E1BE8FFF" Brush.TextHorizontalAlignment="Center" Text="@KingdomRankText" />
             <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="34" SuggestedHeight="34" MarginTop="2"
