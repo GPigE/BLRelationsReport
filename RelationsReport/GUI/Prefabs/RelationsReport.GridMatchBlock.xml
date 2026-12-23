@@ -10,7 +10,8 @@
     <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="155" SuggestedHeight="90">
       <Children>
         <Widget Sprite="BlankWhiteSquare_9" Color="#312B22CC" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
-          IsHidden="@IsEmpty" MarginRight="2" MarginBottom="2">
+          IsHidden="@IsEmpty" MarginRight="2" MarginBottom="2" Command.HoverBegin="ExecuteSetAsCurrent"
+          Command.HoverEnd="ExecuteResetCurrent" DoNotPassEventsToChildren="true">
           <Children>
             <Widget Sprite="WhiteFrame_9" Color="#C6AC8DAA" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent">
               <Children>

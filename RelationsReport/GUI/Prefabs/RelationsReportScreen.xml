@@ -29,7 +29,7 @@
             <ButtonWidget Command.Click="ShowHeroesRelationsScreen" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedHeight="40"
               SuggestedWidth="227" DoNotPassEventsToChildren="true" Brush="ButtonBrush2">
               <Children>
-                <TextWidget Text="Heroes" Brush="Quest.CenterPanel.Title.Text" Brush.FontSize="28" HorizontalAlignment="Center"
+                <TextWidget Text="Lords" Brush="Quest.CenterPanel.Title.Text" Brush.FontSize="28" HorizontalAlignment="Center"
                   VerticalAlignment="Center" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" />
               </Children>
             </ButtonWidget>

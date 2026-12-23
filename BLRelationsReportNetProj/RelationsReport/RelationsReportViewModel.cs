@@ -1,7 +1,5 @@
 using System;
 using System.Linq;
-using Helpers;
-using JetBrains.Annotations;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.CampaignBehaviors;
 using TaleWorlds.Library;
@@ -19,7 +17,7 @@ namespace RelationsReport
     public bool ShowingFactionRelations => showingFactionRelations;
     private bool showingHeroesRelations;
     public bool ShowingHeroesRelations => showingHeroesRelations;
-    public bool IsHeroSelected => currentSelectedHero != null;
+    public bool IsHeroSelected => CurrentSelectedHero != null;
     public void ShowFactionRelationsScreen()
     {
       showingFactionRelations = true;
@@ -46,7 +44,7 @@ namespace RelationsReport
     public void GetHeroesStuffs()
     {
       HeroesMet.Clear();
-      foreach (var hero in Hero.AllAliveHeroes.OrderByDescending(hero => hero.GetRelationWithPlayer()))
+      foreach (var hero in Hero.AllAliveHeroes.Where(hero => hero.IsLord).OrderByDescending(hero => hero.GetRelationWithPlayer()))
         if (hero.HasMet)
           HeroesMet.Add(new HeroCharacterViewModel(hero, ChangeSelectedHero));
     }
@@ -63,11 +61,15 @@ namespace RelationsReport
             cells.Add(new CellViewModel());
             continue;
           }
-          cells.Add(new CellViewModel(kingdomOther.Name.ToString(),
-            kingdom.IsAtWarWith(kingdomOther),
-           kingdom.GetStanceWith(kingdomOther).GetDailyTributeToPay(kingdom),
-            kingdom.IsAllyWith(kingdomOther),
-            Campaign.Current.GetCampaignBehavior<ITradeAgreementsCampaignBehavior>().HasTradeAgreement(kingdom, kingdomOther, out _)
+          cells.Add(new CellViewModel(
+          ChangeHoveredKingdom,
+          ResetHoveredKingdom,
+          kingdom.ToString(),
+          kingdomOther.ToString(),
+          kingdom.IsAtWarWith(kingdomOther),
+          kingdom.GetStanceWith(kingdomOther).GetDailyTributeToPay(kingdom),
+          kingdom.IsAllyWith(kingdomOther),
+          Campaign.Current.GetCampaignBehavior<ITradeAgreementsCampaignBehavior>().HasTradeAgreement(kingdom, kingdomOther, out _)
             ));
         }
         Rows.Add(new RowViewModel(kingdom.ToString(), cells));
@@ -78,6 +80,15 @@ namespace RelationsReport
       currentSelectedHero = heroVm;
       OnPropertyChanged("CurrentSelectedHero");
       OnPropertyChanged("IsHeroSelected");
+    }
+    public void ResetHoveredKingdom()
+    {
+      ChangeHoveredKingdom(null);
+    }
+    public void ChangeHoveredKingdom(CellViewModel gridcellVm)
+    {
+      foreach (var row in Rows)
+        row.SetHovereds(gridcellVm?.OwnKingdomName == row.KingdomName, gridcellVm?.OtherKingdomName == row.KingdomName);
     }
     public RelationsReportViewModel(Action onclose)
     {
