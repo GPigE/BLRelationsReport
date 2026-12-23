@@ -1,4 +1,11 @@
 <Prefab>
+  <Constants>
+    <Constant Name="WarColor" Value="#E07070FF" />
+    <Constant Name="PeaceColor" Value="#E4DCCBFF" />
+    <Constant Name="AllianceColor" Value="#82AED6FF" />
+    <Constant Name="TradeColor" Value="#A2D46CFF" />
+    <Constant Name="TributeColor" Value="#D87F49FF" />
+  </Constants>
   <Window>
     <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="155" SuggestedHeight="90">
       <Children>
@@ -12,19 +19,19 @@
                   <Children>
                     <TextWidget Text="War" IsVisible="@War" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
                       HorizontalAlignment="Center"
-                      Brush.FontSize="20" />
+                      Brush.FontSize="20" Brush.FontColor="!WarColor" />
                     <TextWidget Text="Peace" IsVisible="@Peace" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
                       HorizontalAlignment="Center"
-                      Brush.FontSize="20" />
+                      Brush.FontSize="20" Brush.FontColor="!PeaceColor" />
                     <TextWidget Text="Alliance" IsVisible="@Ally" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
                       HorizontalAlignment="Center"
-                      Brush.FontSize="20" />
+                      Brush.FontSize="20" Brush.FontColor="!AllianceColor" />
                     <TextWidget Text="Trade" IsVisible="@Trade" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
                       HorizontalAlignment="Center"
-                      Brush.FontSize="20" />
+                      Brush.FontSize="20" Brush.FontColor="!TradeColor" />
                     <TextWidget Text="@TributeText" AutoHideIfEmpty="true" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
                       HorizontalAlignment="Center"
-                      Brush.FontSize="20" />
+                      Brush.FontSize="20" Brush.FontColor="!TributeColor" />
                   </Children>
                 </ListPanel>
               </Children>

@@ -13,7 +13,7 @@ namespace RelationsReport
   {
     public string NameText { get; }
     public string KingdomRankText { get; }
-    public string NameRelation => $"{NameText} - {RelationToPlayer}";
+    public string NameRelation => $"{NameText}   -   {RelationToPlayer}";
     public bool IsPregnant { get; }
     public float RelationToPlayer { get; }
     public Hero Hero { get; }
