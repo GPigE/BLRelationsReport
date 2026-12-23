@@ -6,8 +6,8 @@ namespace RelationsReport
   {
     public KeybindCategory(string id, int gameKeysCount, GameKeyContextType type = GameKeyContextType.Default) : base(id, gameKeysCount, type)
     {
-      HotKey penis = new HotKey("relationsReportModOpenMenu", "relationsReportKeybindCategory", InputKey.H);
-      RegisterHotKey(penis);
+      HotKey openmenuhotkey = new HotKey("relationsReportModOpenMenu", "relationsReportKeybindCategory", InputKey.H);
+      RegisterHotKey(openmenuhotkey);
     }
   }
 }
