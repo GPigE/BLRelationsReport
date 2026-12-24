@@ -51,10 +51,10 @@ namespace RelationsReport
     public void GetKingdomsStuffs()
     {
       Rows.Clear();
-      foreach (var kingdom in Kingdom.All)
+      foreach (var kingdom in Kingdom.All.Where(kingdom => !kingdom.IsEliminated))
       {
         MBBindingList<CellViewModel> cells = new MBBindingList<CellViewModel>();
-        foreach (var kingdomOther in Kingdom.All)
+        foreach (var kingdomOther in Kingdom.All.Where(kingdomOther => !kingdomOther.IsEliminated))
         {
           if (kingdom == kingdomOther)
           {
