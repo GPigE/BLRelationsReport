@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.CampaignBehaviors;
+using TaleWorlds.Engine;
 using TaleWorlds.Library;
 
 namespace RelationsReport
@@ -18,7 +19,9 @@ namespace RelationsReport
     private bool showingHeroesRelations;
     public bool ShowingHeroesRelations => showingHeroesRelations;
     public bool IsHeroSelected => CurrentSelectedHero != null;
-    public bool IsShowingPersonalInsteadOfClanLeader { get; private set; } = false;
+    private static bool isShowingPersonalInsteadOfClanLeader;
+    public bool IsShowingPersonalInsteadOfClanLeader => isShowingPersonalInsteadOfClanLeader;
+    public PlatformFilePath ConfigDir = new PlatformFilePath(EngineFilePaths.ConfigsPath, "RelationsReport.xml");
     public void ShowFactionRelationsScreen()
     {
       showingFactionRelations = true;
@@ -99,13 +102,17 @@ namespace RelationsReport
     }
     public void ToggleShowPersonalOrClanLead()
     {
-      IsShowingPersonalInsteadOfClanLeader = !IsShowingPersonalInsteadOfClanLeader;
+      isShowingPersonalInsteadOfClanLeader = !IsShowingPersonalInsteadOfClanLeader;
       OnPropertyChanged("IsShowingPersonalInsteadOfClanLeader");
       GetHeroesStuffs();
+
+      FileHelper.SaveFileString(ConfigDir, nameof(IsShowingPersonalInsteadOfClanLeader) + IsShowingPersonalInsteadOfClanLeader.ToString());
     }
     public RelationsReportViewModel(Action onclose)
     {
       onClose = onclose;
+      string target = FileHelper.GetFileContentString(ConfigDir)?.Replace(nameof(IsShowingPersonalInsteadOfClanLeader), "");
+      bool.TryParse(target, out isShowingPersonalInsteadOfClanLeader);
     }
   }
 }
