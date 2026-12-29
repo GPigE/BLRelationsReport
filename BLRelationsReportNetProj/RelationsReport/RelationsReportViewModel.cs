@@ -18,6 +18,7 @@ namespace RelationsReport
     private bool showingHeroesRelations;
     public bool ShowingHeroesRelations => showingHeroesRelations;
     public bool IsHeroSelected => CurrentSelectedHero != null;
+    public bool IsShowingPersonalInsteadOfClanLeader { get; private set; } = false;
     public void ShowFactionRelationsScreen()
     {
       showingFactionRelations = true;
@@ -44,9 +45,15 @@ namespace RelationsReport
     public void GetHeroesStuffs()
     {
       HeroesMet.Clear();
-      foreach (var hero in Hero.AllAliveHeroes.Where(hero => hero.IsLord).OrderByDescending(hero => hero.GetRelationWithPlayer()))
+      IOrderedEnumerable<Hero> fromhere;
+      if (IsShowingPersonalInsteadOfClanLeader)
+        fromhere = Hero.AllAliveHeroes.Where(hero => hero.IsLord).OrderByDescending(hero => Hero.MainHero.GetBaseHeroRelation(hero));
+      else
+        fromhere = Hero.AllAliveHeroes.Where(hero => hero.IsLord).OrderByDescending(hero => hero.GetRelationWithPlayer());
+
+      foreach (var hero in fromhere)
         if (hero.HasMet)
-          HeroesMet.Add(new HeroCharacterViewModel(hero, ChangeSelectedHero));
+          HeroesMet.Add(new HeroCharacterViewModel(hero, ChangeSelectedHero, IsShowingPersonalInsteadOfClanLeader));
     }
     public void GetKingdomsStuffs()
     {
@@ -89,6 +96,12 @@ namespace RelationsReport
     {
       foreach (var row in Rows)
         row.SetHovereds(gridcellVm?.OwnKingdomName == row.KingdomName, gridcellVm?.OtherKingdomName == row.KingdomName);
+    }
+    public void ToggleShowPersonalOrClanLead()
+    {
+      IsShowingPersonalInsteadOfClanLeader = !IsShowingPersonalInsteadOfClanLeader;
+      OnPropertyChanged("IsShowingPersonalInsteadOfClanLeader");
+      GetHeroesStuffs();
     }
     public RelationsReportViewModel(Action onclose)
     {

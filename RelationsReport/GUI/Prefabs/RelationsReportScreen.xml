@@ -37,6 +37,21 @@
         </ListPanel>
         <RelationsReport.FactionRelations IsVisible="@ShowingFactionRelations" />
         <RelationsReport.HeroesRelations IsVisible="@ShowingHeroesRelations" />
+        <ListPanel HorizontalAlignment="Right" MarginRight="80" MarginTop="100" WidthSizePolicy="CoverChildren"
+          HeightSizePolicy="CoverChildren" IsVisible="@ShowingHeroesRelations">
+          <Children>
+            <TextWidget Text="Show Personal" Brush="Quest.CenterPanel.Title.Text" Brush.FontSize="28" HorizontalAlignment="Center"
+              VerticalAlignment="Center" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" MarginRight="10" />
+            <ButtonWidget DoNotPassEventsToChildren="true" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="40"
+              SuggestedHeight="40" HorizontalAlignment="Right" Brush="SPOptions.Checkbox.Empty.Button"
+              Command.Click="ToggleShowPersonalOrClanLead" GamepadNavigationIndex="0">
+              <Children>
+                <ImageWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="SPOptions.Checkbox.Full.Button"
+                  IsVisible="@IsShowingPersonalInsteadOfClanLeader" />
+              </Children>
+            </ButtonWidget>
+          </Children>
+        </ListPanel>
         <Standard.DialogCloseButtons HorizontalAlignment="Center" VerticalAlignment="Bottom" Parameter.DoneButtonAction="ExecuteClose"
           Parameter.DoneButtonText="Done" Parameter.ShowCancel="false" VisualDefinition="BottomMenu" PositionYOffset="100" />
       </Children>

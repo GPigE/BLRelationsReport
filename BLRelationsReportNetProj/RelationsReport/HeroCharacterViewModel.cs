@@ -22,7 +22,7 @@ namespace RelationsReport
     private Action<HeroCharacterViewModel> SelectHeroMethod;
     public void SelectThisHero() => SelectHeroMethod?.Invoke(this);
     public void GoToCharacterNameLink() => Campaign.Current.EncyclopediaManager.GoToLink(Hero.EncyclopediaLink);
-    public HeroCharacterViewModel(Hero hero, Action<HeroCharacterViewModel> selectHeroMethod)
+    public HeroCharacterViewModel(Hero hero, Action<HeroCharacterViewModel> selectHeroMethod, bool showPersonal)
     {
       Hero = hero;
       SelectHeroMethod = selectHeroMethod;
@@ -43,7 +43,10 @@ namespace RelationsReport
       HeroCharacter.SetEquipment(EquipmentIndex.Head, default);
       HeroCharacter.SetEquipment(EquipmentIndex.HorseHarness, default);
       HeroCharacter.SetEquipment(EquipmentIndex.Horse, default);
-      RelationToPlayer = hero.GetRelationWithPlayer();
+      if (showPersonal)
+        RelationToPlayer = Hero.MainHero.GetBaseHeroRelation(Hero);
+      else
+        RelationToPlayer = hero.GetRelationWithPlayer();
     }
   }
 }
