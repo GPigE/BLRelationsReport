@@ -24,7 +24,7 @@
                         </Widget>
                       </ItemTemplate>
                     </ListPanel>
-                    <Standard.ScrollablePanel>
+                    <Standard.ScrollablePanel MinWidth="@CombinedKingdomsWidth">
                       <Children>
                         <ListPanel DataSource="{Rows}" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
                           StackLayout.LayoutMethod="VerticalTopToBottom" HorizontalAlignment="Center">

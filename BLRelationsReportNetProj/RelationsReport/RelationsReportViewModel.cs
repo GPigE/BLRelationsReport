@@ -22,6 +22,7 @@ namespace RelationsReport
     private static bool isShowingPersonalInsteadOfClanLeader;
     public bool IsShowingPersonalInsteadOfClanLeader => isShowingPersonalInsteadOfClanLeader;
     public PlatformFilePath ConfigDir = new PlatformFilePath(EngineFilePaths.ConfigsPath, "RelationsReport.xml");
+    public float CombinedKingdomsWidth => 210 + 155 * Rows.Count;
     public void ShowFactionRelationsScreen()
     {
       showingFactionRelations = true;
@@ -40,6 +41,7 @@ namespace RelationsReport
     {
       OnPropertyChanged("ShowingFactionRelations");
       OnPropertyChanged("ShowingHeroesRelations");
+      OnPropertyChanged("CombinedKingdomsWidth");
     }
     public void ExecuteClose()
     {
